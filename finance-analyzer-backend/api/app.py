@@ -5,7 +5,9 @@ Main FastAPI application for ML-powered financial analysis
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 import uvicorn
+from pathlib import Path
 
 # Import route modules
 from api.routes import upload, analyze, forecast
@@ -16,6 +18,10 @@ app = FastAPI(
     description="ML-powered financial transaction analysis and forecasting",
     version="1.0.0"
 )
+
+# Mount static files for frontend
+static_path = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=str(static_path)), name="static")
 
 # Configure CORS
 app.add_middleware(
